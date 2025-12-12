@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <style>
+            body {
+                font-family: sans-serif;
+            }
+        </style>
+    </head>
+    <body>
+        <script>
+            window.addEventListener("message", (event) => {
+                // Security check: ensure message is intended for us
+                if (event.data && event.data.type === "render") {
+                    const htmlContent = event.data.content
+
+                    // 1. Wipe the document clean
+                    document.open()
+                    // 2. Write the unsafe code (Tailwind, Scripts allowed here via CSP in manifest)
+                    document.write(htmlContent)
+                    // 3. Close to trigger execution
+                    document.close()
+                }
+            })
+        </script>
+    </body>
+</html>
